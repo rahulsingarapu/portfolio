@@ -1,0 +1,116 @@
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 1rem;
+    gap: 1rem;
+}
+
+/* Top Navbar */
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    position: sticky;
+    top: 1rem;
+    z-index: 50;
+    height: 70px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-primary);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+.brand-name {
+    font-weight: 700;
+    font-size: 1.25rem;
+    background: linear-gradient(to right, #a855f7, #3b82f6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.desktop-nav {
+    display: none;
+}
+
+.mobile-menu-btn {
+    display: block;
+}
+
+/* Layout Area */
+.main-layout-area {
+    display: flex;
+    gap: 1rem;
+    flex: 1;
+    position: relative;
+}
+
+.sidebar-area {
+    width: 250px;
+    padding: 1.5rem;
+    position: absolute;
+    top: 0;
+    left: -300px;
+    height: calc(100vh - 120px);
+    transition: var(--transition);
+    z-index: 40;
+}
+
+.sidebar-area.mobile-open {
+    left: 0;
+}
+
+.content-area {
+    flex: 1;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding-bottom: 2rem;
+}
+
+/* Tablet & Desktop */
+@media (min-width: 768px) {
+    .app-wrapper {
+        padding: 2rem;
+        gap: 1.5rem;
+    }
+
+    .top-navbar {
+        padding: 1rem 2rem;
+        top: 2rem;
+    }
+
+    .desktop-nav {
+        display: block;
+    }
+
+    .mobile-menu-btn {
+        display: none;
+    }
+
+    .sidebar-area {
+        position: sticky;
+        top: 100px;
+        left: 0;
+        height: calc(100vh - 150px);
+    }
+}
